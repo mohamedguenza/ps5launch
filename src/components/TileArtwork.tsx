@@ -362,6 +362,64 @@ export const TileArtwork: React.FC<TileArtworkProps> = ({ id, isFocused }) => {
         </div>
       );
 
+    // Media Section
+    case 'media-music':
+      return (
+        <div className="w-full h-full bg-gradient-to-br from-[#3ba8bf] via-[#2b7ba1] to-[#1c4674] flex items-center justify-center relative overflow-hidden">
+          <svg
+            viewBox="0 0 64 64"
+            className={`${isFocused ? 'w-[44%] h-[44%]' : 'w-[42%] h-[42%]'} transition-transform duration-200`}
+            fill="none"
+            aria-hidden="true"
+          >
+            {/* Slanted top beam */}
+            <path d="M25 22 L43 18.5 L43 24.5 L25 28 Z" fill="white" />
+            {/* Left & right stems */}
+            <rect x="25" y="24" width="3.6" height="19" rx="1" fill="white" />
+            <rect x="39.4" y="20" width="3.6" height="19.5" rx="1" fill="white" />
+            {/* Noteheads */}
+            <ellipse cx="23.2" cy="43.5" rx="5.4" ry="4.1" transform="rotate(-14 23.2 43.5)" fill="white" />
+            <ellipse cx="37.6" cy="39.8" rx="5.4" ry="4.1" transform="rotate(-14 37.6 39.8)" fill="white" />
+          </svg>
+        </div>
+      );
+
+    case 'media-games':
+      return (
+        <div className="w-full h-full bg-gradient-to-b from-[#161922] to-[#0c0e14] flex items-center justify-center relative overflow-hidden">
+          <svg
+            viewBox="0 0 64 64"
+            className={`${isFocused ? 'w-[56%] h-[56%]' : 'w-[54%] h-[54%]'} transition-transform duration-200`}
+            fill="none"
+            aria-hidden="true"
+          >
+            {/* 3x3 Library Grid with bottom-right carved out for gamepad */}
+            <rect x="15" y="16" width="8.5" height="8.5" rx="1.6" fill="white" />
+            <rect x="26.5" y="16" width="8.5" height="8.5" rx="1.6" fill="white" />
+            <rect x="38" y="16" width="8.5" height="8.5" rx="1.6" fill="white" />
+            <rect x="15" y="27.5" width="8.5" height="8.5" rx="1.6" fill="white" />
+            <rect x="26.5" y="27.5" width="8.5" height="8.5" rx="1.6" fill="white" />
+            <rect x="38" y="27.5" width="8.5" height="5.5" rx="1.4" fill="white" />
+            <rect x="15" y="39" width="8.5" height="8.5" rx="1.6" fill="white" />
+            {/* Dark separation halo behind controller */}
+            <path
+              d="M32.5 34.5 H45.5 C49.5 34.5 52.5 38 53.5 44 C54 47.2 52 50 49.2 50 C47.3 50 46 48.8 44.8 47.2 H33.2 C32 48.8 30.7 50 28.8 50 C26 50 24 47.2 24.5 44 C25.5 38 28.5 34.5 32.5 34.5 Z"
+              fill="#11141c"
+            />
+            {/* Overlapping Controller silhouette */}
+            <path
+              d="M33.5 36.2 H44.5 C47.8 36.2 50.3 39.1 51.2 44.2 C51.6 46.8 50 48.8 47.8 48.8 C46.4 48.8 45.3 47.8 44.2 46.2 H33.8 C32.7 47.8 31.6 48.8 30.2 48.8 C28 48.8 26.4 46.8 26.8 44.2 C27.7 39.1 30.2 36.2 33.5 36.2 Z"
+              fill="white"
+            />
+            {/* D-pad & action dots on controller */}
+            <rect x="32.2" y="39.5" width="2" height="4.4" rx="0.6" fill="#11141c" />
+            <rect x="31" y="40.7" width="4.4" height="2" rx="0.6" fill="#11141c" />
+            <circle cx="44.2" cy="40.5" r="1" fill="#11141c" />
+            <circle cx="46.2" cy="42.2" r="1" fill="#11141c" />
+          </svg>
+        </div>
+      );
+
     default:
       return (
         <div className="w-full h-full bg-slate-800 flex items-center justify-center text-xs font-semibold text-white">

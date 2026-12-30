@@ -5,7 +5,9 @@ import {
   DriveInfo,
   FriendItem,
   GAME_TILES,
+  LauncherMode,
   LauncherTile,
+  MEDIA_TILES,
   SAMPLE_DRIVES,
 } from './data/launcherData';
 import { ParticleBackdrop } from './components/ParticleBackdrop';
@@ -13,6 +15,7 @@ import { GameHeroBackdrop } from './components/GameHeroBackdrop';
 import { TopBar } from './components/TopBar';
 import { GameCarousel } from './components/GameCarousel';
 import { HubModalType, WelcomeHub } from './components/WelcomeHub';
+import { MediaHub } from './components/MediaHub';
 import { GameDetailPanel } from './components/GameDetailPanel';
 import { ActiveOverlay, LauncherModals } from './components/LauncherModals';
 import { SearchOverlay } from './components/SearchOverlay';
@@ -58,8 +61,11 @@ const SAMPLE_FRIENDS: FriendItem[] = [
 ];
 
 export default function App() {
+  const [mode, setMode] = useState<LauncherMode>('games');
   const [games, setGames] = useState<LauncherTile[]>(GAME_TILES);
+  const [mediaApps] = useState<LauncherTile[]>(MEDIA_TILES);
   const [selectedGameId, setSelectedGameId] = useState<string>('explore');
+  const [selectedMediaId, setSelectedMediaId] = useState<string>('media-music');
   const [playingId, setPlayingId] = useState<string | null>(null);
 
   // User & Launcher state
@@ -67,6 +73,7 @@ export default function App() {
   const [playerStatus, setPlayerStatus] = useState<'online' | 'away' | 'busy'>('online');
   const [particlesEnabled, setParticlesEnabled] = useState<boolean>(true);
   const [soundEnabled, setSoundEnabled] = useState<boolean>(true);
+  const [bgMusicPlaying, setBgMusicPlaying] = useState<boolean>(true);
   const [overlay, setOverlay] = useState<ActiveOverlay>(null);
   const [launcherState, setLauncherState] = useState<'active' | 'minimized' | 'exited'>('active');
 
@@ -82,19 +89,31 @@ export default function App() {
   const [detailsExpanded, setDetailsExpanded] = useState<boolean>(false);
   const [lockerNotice, setLockerNotice] = useState<string | null>(null);
 
+  const activeTiles = mode === 'games' ? games : mediaApps;
+  const selectedId = mode === 'games' ? selectedGameId : selectedMediaId;
+
   const focusedTile = useMemo(
-    () => games.find((t) => t.id === selectedGameId) || games[0],
-    [games, selectedGameId]
+    () => activeTiles.find((t) => t.id === selectedId) || activeTiles[0],
+    [activeTiles, selectedId]
   );
 
-  const handleSelectGame = useCallback(
+  const setSelectedForCurrentMode = useCallback(
     (id: string) => {
-      if (id !== selectedGameId && soundEnabled) {
-        playGameFocusSound();
+      const current = mode === 'games' ? selectedGameId : selectedMediaId;
+      if (id !== current && soundEnabled) {
+        if (mode === 'games') {
+          playGameFocusSound();
+        } else {
+          playSelectSound();
+        }
       }
-      setSelectedGameId(id);
+      if (mode === 'games') {
+        setSelectedGameId(id);
+      } else {
+        setSelectedMediaId(id);
+      }
     },
-    [selectedGameId, soundEnabled]
+    [mode, selectedGameId, selectedMediaId, soundEnabled]
   );
 
   // Listen to browser Gamepad API events
@@ -137,10 +156,10 @@ export default function App() {
     return () => clearInterval(timer);
   }, [downloads]);
 
-  // Reset expanded details view when switching selected game
+  // Reset expanded details view when switching selected game or mode
   useEffect(() => {
     setDetailsExpanded(false);
-  }, [selectedGameId]);
+  }, [selectedId, mode]);
 
   // Keyboard navigation (Left/Right arrows + Escape)
   useEffect(() => {
@@ -156,23 +175,26 @@ export default function App() {
 
       if (e.key === 'ArrowRight') {
         e.preventDefault();
-        const idx = games.findIndex((t) => t.id === selectedGameId);
-        const nextIdx = (idx + 1) % games.length;
-        handleSelectGame(games[nextIdx].id);
+        const idx = activeTiles.findIndex((t) => t.id === selectedId);
+        const nextIdx = (idx + 1) % activeTiles.length;
+        setSelectedForCurrentMode(activeTiles[nextIdx].id);
       } else if (e.key === 'ArrowLeft') {
         e.preventDefault();
-        const idx = games.findIndex((t) => t.id === selectedGameId);
-        const prevIdx = (idx - 1 + games.length) % games.length;
-        handleSelectGame(games[prevIdx].id);
-      } else if (e.key === 'Escape' && selectedGameId !== 'explore') {
+        const idx = activeTiles.findIndex((t) => t.id === selectedId);
+        const prevIdx = (idx - 1 + activeTiles.length) % activeTiles.length;
+        setSelectedForCurrentMode(activeTiles[prevIdx].id);
+      } else if (e.key === 'Escape' && selectedId !== 'explore' && mode === 'games') {
         if (soundEnabled) playBackSound();
         setSelectedGameId('explore');
+      } else if (e.key === 'Escape' && selectedId !== 'media-music' && mode === 'media') {
+        if (soundEnabled) playBackSound();
+        setSelectedMediaId('media-music');
       }
     };
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [detailsExpanded, games, handleSelectGame, overlay, selectedGameId, soundEnabled]);
+  }, [activeTiles, detailsExpanded, mode, overlay, selectedId, setSelectedForCurrentMode, soundEnabled]);
 
   const handlePlayTile = (tile: LauncherTile) => {
     if (soundEnabled) playLaunchSound();
@@ -276,7 +298,8 @@ export default function App() {
     return [...recentGames].sort((a, b) => b.playTimeMinutes - a.playTimeMinutes)[0];
   }, [recentGames]);
 
-  const showWaveBackdrop = selectedGameId === 'explore';
+  const showWaveBackdrop =
+    (mode === 'games' && selectedGameId === 'explore') || mode === 'media';
 
   return (
     <div
@@ -288,6 +311,7 @@ export default function App() {
         accentGlow={focusedTile.accentGlow}
         particlesEnabled={particlesEnabled}
         soundEnabled={soundEnabled}
+        bgMusicPlaying={bgMusicPlaying}
         isHiddenVisual={!showWaveBackdrop}
       />
       <GameHeroBackdrop tile={focusedTile} active={!showWaveBackdrop} />
@@ -305,11 +329,12 @@ export default function App() {
           }`}
         >
           <TopBar
-            onSelectHome={() => {
-              if (selectedGameId !== 'explore') {
-                if (soundEnabled) playSelectSound();
-                setSelectedGameId('explore');
+            mode={mode}
+            onModeChange={(nextMode) => {
+              if (nextMode !== mode && soundEnabled) {
+                playSelectSound();
               }
+              setMode(nextMode);
             }}
             onOpenSearch={() => {
               if (soundEnabled) playSelectSound();
@@ -346,16 +371,16 @@ export default function App() {
 
           <div className="mt-1">
             <GameCarousel
-              tiles={games}
-              selectedId={selectedGameId}
-              onSelectTile={handleSelectGame}
+              tiles={activeTiles}
+              selectedId={selectedId}
+              onSelectTile={setSelectedForCurrentMode}
               onLaunchTile={handlePlayTile}
             />
           </div>
         </div>
 
         <main className="w-full flex-1 flex flex-col justify-start">
-          {selectedGameId === 'explore' ? (
+          {mode === 'games' && selectedGameId === 'explore' ? (
             <WelcomeHub
               playerName={playerName}
               totalGamesCount={totalGamesCount}
@@ -376,7 +401,32 @@ export default function App() {
               }}
               onSelectTile={(id) => {
                 if (soundEnabled) playGameFocusSound();
+                setMode('games');
                 setSelectedGameId(id);
+              }}
+            />
+          ) : mode === 'media' ? (
+            <MediaHub
+              selectedMediaId={selectedMediaId}
+              games={games}
+              bgMusicPlaying={bgMusicPlaying}
+              soundEnabled={soundEnabled}
+              onToggleBgMusic={() => {
+                if (!soundEnabled) {
+                  setSoundEnabled(true);
+                  setBgMusicPlaying(true);
+                } else {
+                  setBgMusicPlaying((p) => !p);
+                }
+              }}
+              onSelectGame={(id) => {
+                if (soundEnabled) playGameFocusSound();
+                setMode('games');
+                setSelectedGameId(id);
+              }}
+              onLaunchGame={handlePlayTile}
+              onSelectSound={() => {
+                if (soundEnabled) playSelectSound();
               }}
             />
           ) : (
@@ -396,7 +446,11 @@ export default function App() {
               onToggleFavorite={handleToggleFavorite}
               onBackToExplore={() => {
                 if (soundEnabled) playBackSound();
-                setSelectedGameId('explore');
+                if (mode === 'games') {
+                  setSelectedGameId('explore');
+                } else {
+                  setSelectedMediaId('media-music');
+                }
               }}
               onCaptureScreenshot={handleCaptureScreenshot}
               onQueueInstall={handleQueueInstall}
@@ -407,14 +461,27 @@ export default function App() {
 
       <SearchOverlay
         open={overlay?.type === 'search'}
-        tiles={games}
+        tiles={[...games, ...mediaApps]}
         recentGames={recentGames}
         onNavigateSound={() => {
           if (soundEnabled) playSelectSound();
         }}
         onSelectTile={(id) => {
-          if (soundEnabled) playGameFocusSound();
-          setSelectedGameId(id);
+          const isMedia = mediaApps.some((m) => m.id === id);
+          if (soundEnabled) {
+            if (isMedia) {
+              playSelectSound();
+            } else {
+              playGameFocusSound();
+            }
+          }
+          if (isMedia) {
+            setMode('media');
+            setSelectedMediaId(id);
+          } else {
+            setMode('games');
+            setSelectedGameId(id);
+          }
         }}
         onClose={() => {
           if (soundEnabled) playBackSound();
@@ -425,10 +492,23 @@ export default function App() {
       <LauncherModals
         overlay={overlay?.type === 'search' ? null : overlay}
         onClose={() => setOverlay(null)}
-        allTiles={games}
+        allTiles={[...games, ...mediaApps]}
         onSelectTile={(id) => {
-          if (soundEnabled) playGameFocusSound();
-          setSelectedGameId(id);
+          const isMedia = mediaApps.some((m) => m.id === id);
+          if (soundEnabled) {
+            if (isMedia) {
+              playSelectSound();
+            } else {
+              playGameFocusSound();
+            }
+          }
+          if (isMedia) {
+            setMode('media');
+            setSelectedMediaId(id);
+          } else {
+            setMode('games');
+            setSelectedGameId(id);
+          }
         }}
         playerName={playerName}
         onChangePlayerName={setPlayerName}

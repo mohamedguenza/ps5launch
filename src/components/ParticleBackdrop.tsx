@@ -4,6 +4,7 @@ interface ParticleBackdropProps {
   accentGlow: string;
   particlesEnabled: boolean;
   soundEnabled: boolean;
+  bgMusicPlaying?: boolean;
   isHiddenVisual?: boolean;
 }
 
@@ -11,25 +12,24 @@ export const ParticleBackdrop: React.FC<ParticleBackdropProps> = ({
   accentGlow,
   particlesEnabled,
   soundEnabled,
+  bgMusicPlaying = true,
   isHiddenVisual = false,
 }) => {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const shouldPlayAudio = soundEnabled && bgMusicPlaying;
 
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
 
-    let unlocked = false;
-
     const startPlayback = async () => {
       try {
-        video.muted = !soundEnabled;
+        video.muted = !shouldPlayAudio;
         await video.play();
-        unlocked = true;
       } catch {
         // Browser blocked unmuted autoplay before user interaction:
-        // start muted immediately so the looping video is always visible,
-        // then unmute on the first click or key press.
+        // start muted immediately so the looping video is visible,
+        // then unmute as soon as the user interacts.
         try {
           video.muted = true;
           await video.play();
@@ -43,23 +43,24 @@ export const ParticleBackdrop: React.FC<ParticleBackdropProps> = ({
 
     const unlockAudioOnGesture = () => {
       if (!video) return;
-      video.muted = !soundEnabled;
+      video.muted = !shouldPlayAudio;
       if (video.paused) {
         video.play().catch(() => {});
       }
-      if (!unlocked) {
-        unlocked = true;
+      if (!shouldPlayAudio || (!video.muted && !video.paused)) {
+        window.removeEventListener('pointerdown', unlockAudioOnGesture);
+        window.removeEventListener('keydown', unlockAudioOnGesture);
       }
     };
 
-    window.addEventListener('pointerdown', unlockAudioOnGesture, { once: true });
-    window.addEventListener('keydown', unlockAudioOnGesture, { once: true });
+    window.addEventListener('pointerdown', unlockAudioOnGesture);
+    window.addEventListener('keydown', unlockAudioOnGesture);
 
     return () => {
       window.removeEventListener('pointerdown', unlockAudioOnGesture);
       window.removeEventListener('keydown', unlockAudioOnGesture);
     };
-  }, [soundEnabled]);
+  }, [shouldPlayAudio]);
 
   return (
     <div

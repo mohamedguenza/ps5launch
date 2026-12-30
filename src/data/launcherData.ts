@@ -1,8 +1,10 @@
+export type LauncherMode = 'games' | 'media';
+
 export interface LauncherTile {
   id: string;
   title: string;
   shortTitle?: string;
-  category: 'system' | 'game';
+  category: 'system' | 'game' | 'media';
   genre: string;
   publisher: string;
   releaseYear: string;
@@ -168,6 +170,35 @@ export const GAME_TILES: LauncherTile[] = [
     installed: true,
     playTimeMinutes: 0,
     trophyProgress: { earned: 0, total: 56 },
+  },
+];
+
+export const MEDIA_TILES: LauncherTile[] = [
+  {
+    id: 'media-music',
+    title: 'Launcher',
+    category: 'media',
+    genre: 'Now Playing',
+    publisher: 'PS Launcher Simulator',
+    releaseYear: '2026',
+    accentGlow: 'rgba(56, 189, 248, 0.34)',
+    description: 'Ambient PS5 home soundtrack and launcher media player.',
+    sizeGB: 0,
+    installed: true,
+    playTimeMinutes: 0,
+  },
+  {
+    id: 'media-games',
+    title: 'Games Available',
+    category: 'system',
+    genre: 'Game Library',
+    publisher: 'System',
+    releaseYear: '2026',
+    accentGlow: 'rgba(99, 102, 241, 0.34)',
+    description: 'Browse and launch all games currently available in your library.',
+    sizeGB: 0,
+    installed: true,
+    playTimeMinutes: 0,
   },
 ];
 

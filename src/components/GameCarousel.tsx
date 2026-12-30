@@ -353,7 +353,19 @@ export const GameCarousel: React.FC<GameCarouselProps> = ({
               top: `${metrics.smallSize + 24}px`,
             }}
           >
-            {activeTile.category === 'game' ? (
+            {activeTile.id === 'media-music' ? (
+              <span className="inline-flex items-center justify-center bg-white text-[#0b0e16] font-display font-extrabold text-[9px] sm:text-[10px] tracking-wider px-1.5 sm:px-2 py-[3px] rounded-[3px] leading-none shadow-xs uppercase shrink-0">
+                NOW PLAYING
+              </span>
+            ) : activeTile.id === 'media-games' ? (
+              <span className="inline-flex items-center justify-center bg-white text-[#0b0e16] font-display font-extrabold text-[9px] sm:text-[10px] tracking-wider px-1.5 sm:px-2 py-[3px] rounded-[3px] leading-none shadow-xs uppercase shrink-0">
+                LIBRARY
+              </span>
+            ) : activeTile.category === 'media' ? (
+              <span className="inline-flex items-center justify-center bg-white text-[#0b0e16] font-display font-extrabold text-[10px] sm:text-[11px] tracking-wider px-1.5 sm:px-2 py-[3px] rounded-[4px] leading-none shadow-xs shrink-0">
+                APP
+              </span>
+            ) : activeTile.category === 'game' ? (
               <span className="inline-flex items-center justify-center h-[18px] sm:h-[23px] rounded-[4px] overflow-hidden bg-white shadow-xs shrink-0">
                 <img
                   src="/assets/aistudio/ps5icon_d96a1faf.png"

@@ -475,7 +475,13 @@ export const GameDetailPanel: React.FC<GameDetailPanelProps> = ({
                     onClick={() => onPlay(tile)}
                     className="flex-1 sm:flex-initial min-w-0 sm:min-w-[248px] max-w-[260px] h-[50px] sm:h-[58px] px-7 sm:px-10 rounded-full bg-black/45 hover:bg-white/25 backdrop-blur-md border border-white/15 text-white font-semibold text-[16px] sm:text-[18px] tracking-wide flex items-center justify-center transition-all duration-150 active:scale-95 cursor-pointer shadow-[0_8px_24px_rgba(0,0,0,0.45)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                   >
-                    <span>{isPlaying ? 'Playing · +1h' : 'Play'}</span>
+                    <span>
+                      {isPlaying
+                        ? 'Playing · +1h'
+                        : tile.category === 'media'
+                        ? 'Open'
+                        : 'Play'}
+                    </span>
                   </button>
                 ) : (
                   <button

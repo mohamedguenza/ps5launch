@@ -9,9 +9,11 @@ import {
   LaptopMinimal,
   CornerUpLeft,
 } from 'lucide-react';
+import { LauncherMode } from '../data/launcherData';
 
 interface TopBarProps {
-  onSelectHome: () => void;
+  mode: LauncherMode;
+  onModeChange: (mode: LauncherMode) => void;
   onOpenSearch: () => void;
   onOpenSettings: () => void;
   onOpenProfile: () => void;
@@ -24,7 +26,8 @@ interface TopBarProps {
 }
 
 export const TopBar: React.FC<TopBarProps> = ({
-  onSelectHome,
+  mode,
+  onModeChange,
   onOpenSearch,
   onOpenSettings,
   onOpenProfile,
@@ -160,14 +163,25 @@ export const TopBar: React.FC<TopBarProps> = ({
 
   return (
     <header className="relative z-40 w-full px-4 sm:px-10 lg:px-14 pt-4 sm:pt-5 pb-2.5 sm:pb-3 flex items-center justify-between gap-2 sm:gap-8">
-      {/* Left: Games Section Header */}
+      {/* Left: Games / Media Mode Switcher */}
       <nav aria-label="Launcher sections" className="flex items-center gap-4 sm:gap-9 min-w-0">
         <button
           type="button"
-          onClick={onSelectHome}
-          className="text-[18px] sm:text-[25px] font-display tracking-tight transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 rounded-md px-1 text-white font-semibold"
+          onClick={() => onModeChange('games')}
+          className={`text-[18px] sm:text-[25px] font-display tracking-tight transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 rounded-md px-1 ${
+            mode === 'games' ? 'text-white font-semibold' : 'text-white/45 font-normal hover:text-white/80'
+          }`}
         >
           Games
+        </button>
+        <button
+          type="button"
+          onClick={() => onModeChange('media')}
+          className={`text-[18px] sm:text-[25px] font-display tracking-tight transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 rounded-md px-1 ${
+            mode === 'media' ? 'text-white font-semibold' : 'text-white/45 font-normal hover:text-white/80'
+          }`}
+        >
+          Media
         </button>
       </nav>
 

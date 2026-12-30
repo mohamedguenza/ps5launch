@@ -128,7 +128,7 @@ export const LauncherModals: React.FC<LauncherModalsProps> = ({
                 autoFocus
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search games or genres..."
+                placeholder="Search games, genres, or media apps..."
                 className="flex-1 bg-transparent text-white placeholder:text-white/40 focus:outline-none text-base"
               />
               <button
