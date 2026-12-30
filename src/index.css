@@ -1,0 +1,288 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: "Outfit", "Plus Jakarta Sans", sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: #080b14;
+    overflow-x: hidden;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: transparent;
+    color: #f8fafc;
+    overflow-x: hidden;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes float-particle {
+  0% {
+    transform: translateY(0px) translateX(0px) scale(1);
+    opacity: 0.15;
+  }
+  50% {
+    transform: translateY(-22px) translateX(10px) scale(1.15);
+    opacity: 0.55;
+  }
+  100% {
+    transform: translateY(-44px) translateX(-6px) scale(0.95);
+    opacity: 0.1;
+  }
+}
+
+@keyframes gentle-pulse-glow {
+  0%, 100% {
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 0.92;
+  }
+}
+
+.particle-dot {
+  animation: float-particle var(--duration, 14s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+.ambient-glow {
+  animation: gentle-pulse-glow 8s ease-in-out infinite;
+}
+
+@keyframes ps5-ring-breathe {
+  0%, 100% {
+    opacity: 0.55;
+    border-color: rgba(255, 255, 255, 0.65);
+    box-shadow: 0 0 12px rgba(255, 255, 255, 0.12), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  }
+  50% {
+    opacity: 1;
+    border-color: rgba(255, 255, 255, 0.98);
+    box-shadow: 0 0 32px rgba(255, 255, 255, 0.34), inset 0 0 0 1px rgba(255, 255, 255, 0.24);
+  }
+}
+
+@keyframes ps5-focus-pop {
+  0% {
+    opacity: 0.72;
+    transform: scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes ps5-sheen-sweep {
+  0% {
+    transform: translate3d(-160%, 0, 0) skewX(-22deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.36;
+  }
+  34% {
+    transform: translate3d(260%, 0, 0) skewX(-22deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(260%, 0, 0) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+@keyframes ps5-title-reveal {
+  0% {
+    opacity: 0;
+    transform: translate3d(10px, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes ps5-stage-enter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes ps5-backdrop-bloom {
+  0% {
+    opacity: 0.35;
+    transform: scale(0.94);
+  }
+  100% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+}
+
+@keyframes ps5-logo-enter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.ps5-ring-aura {
+  animation: ps5-ring-breathe 3s ease-in-out infinite;
+  will-change: opacity, box-shadow;
+}
+
+.ps5-focus-pop {
+  animation: ps5-focus-pop 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ps5-sheen {
+  animation: ps5-sheen-sweep 5s cubic-bezier(0.22, 1, 0.36, 1) 180ms infinite;
+  will-change: transform, opacity;
+}
+
+.ps5-title-enter {
+  animation: ps5-title-reveal 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
+.ps5-stage-enter {
+  animation: ps5-stage-enter 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
+.ps5-stagger-1 {
+  animation: ps5-stage-enter 360ms cubic-bezier(0.22, 1, 0.36, 1) 30ms both;
+}
+
+.ps5-stagger-2 {
+  animation: ps5-stage-enter 360ms cubic-bezier(0.22, 1, 0.36, 1) 70ms both;
+}
+
+.ps5-stagger-3 {
+  animation: ps5-stage-enter 360ms cubic-bezier(0.22, 1, 0.36, 1) 110ms both;
+}
+
+.ps5-backdrop-bloom {
+  animation: ps5-backdrop-bloom 650ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ps5-logo-enter {
+  animation: ps5-logo-enter 440ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
+.ps5-carousel-track {
+  will-change: transform;
+  transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ps5-carousel-tile {
+  will-change: width, height, border-radius, opacity;
+  transition:
+    width 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    height 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-radius 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 380ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes ps5-border-appear {
+  0% {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes ps5-tile-select-pop {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.022);
+  }
+}
+
+@keyframes ps5-border-ripple {
+  0% {
+    opacity: 0.65;
+    transform: scale(0.99);
+  }
+  65%, 100% {
+    opacity: 0;
+    transform: scale(1.095);
+  }
+}
+
+.ps5-tile-pop {
+  animation: ps5-tile-select-pop 4.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+.ps5-border-ripple {
+  animation: ps5-border-ripple 3.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.ps5-border-ring {
+  animation:
+    ps5-border-appear 360ms cubic-bezier(0.22, 1, 0.36, 1) both,
+    ps5-ring-breathe 4.2s ease-in-out 360ms infinite;
+  will-change: opacity, transform, box-shadow, border-color;
+}
+
+.ps5-bg-layer {
+  will-change: opacity, transform;
+  transition:
+    opacity 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 4200ms cubic-bezier(0.22, 0.85, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .particle-dot,
+  .ambient-glow,
+  .ps5-ring-aura,
+  .ps5-border-ring,
+  .ps5-border-ripple,
+  .ps5-tile-pop,
+  .ps5-focus-pop,
+  .ps5-sheen,
+  .ps5-title-enter,
+  .ps5-stage-enter,
+  .ps5-stagger-1,
+  .ps5-stagger-2,
+  .ps5-stagger-3,
+  .ps5-backdrop-bloom,
+  .ps5-logo-enter {
+    animation: none;
+  }
+  .ps5-carousel-track,
+  .ps5-carousel-tile,
+  .ps5-bg-layer {
+    transition: none;
+  }
+}

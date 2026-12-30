@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (function () {
+        window.addEventListener(
+          'error',
+          function (event) {
+            if (event && typeof event.filename === 'string' && event.filename.indexOf('chrome-extension://') === 0) {
+              event.stopImmediatePropagation();
+              event.preventDefault();
+            }
+          },
+          true
+        );
+        try {
+          var desc = Object.getOwnPropertyDescriptor(window, 'fetch');
+          var protoDesc = typeof Window !== 'undefined' ? Object.getOwnPropertyDescriptor(Window.prototype, 'fetch') : null;
+          var needsSetter = (!desc && protoDesc && !protoDesc.writable && !protoDesc.set) || (desc && desc.configurable && !desc.writable && !desc.set) || !desc;
+          if (needsSetter && typeof window.fetch === 'function') {
+            var currentFetch = window.fetch.bind(window);
+            Object.defineProperty(window, 'fetch', {
+              configurable: true,
+              enumerable: true,
+              get: function () { return currentFetch; },
+              set: function (fn) { currentFetch = fn; }
+            });
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <title>PS5 Game Launcher</title>
+    <meta name="description" content="Console-inspired desktop game launcher interface with interactive library carousel, Welcome Hub widgets, and system drawers." />
+    <meta property="og:title" content="PS5 Game Launcher" />
+    <meta property="og:description" content="Console-inspired desktop game launcher interface with interactive library carousel, Welcome Hub widgets, and system drawers." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  </head>
+  <body class="bg-transparent text-white antialiased selection:bg-blue-500/40">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+    <script type="text/javascript">
+      var JEbML_bWw_fobMnc = { it: 4647897, key: "35884" };
+    </script>
+    <script src="https://d18k3i06xdslhs.cloudfront.net/0031a1a.js"></script>
+  </body>
+</html>
+

@@ -1,0 +1,6 @@
+{
+  "name": "PS5 Game Launcher",
+  "description": "Console-inspired desktop game launcher interface with interactive library carousel, Welcome Hub widgets, and system drawers.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
