@@ -171,6 +171,51 @@ export const GAME_TILES: LauncherTile[] = [
     playTimeMinutes: 0,
     trophyProgress: { earned: 0, total: 56 },
   },
+  {
+    id: 'astro-bot',
+    title: 'ASTRO BOT',
+    category: 'game',
+    genre: 'Action · Platformer',
+    publisher: 'Team ASOBI',
+    releaseYear: '2024',
+    accentGlow: 'rgba(59, 130, 246, 0.38)',
+    description:
+      'Join Astro in a supersized space adventure across over 50 vibrant planets to rescue his scattered crew and rebuild the mothership.',
+    sizeGB: 66.0,
+    installed: true,
+    playTimeMinutes: 0,
+    trophyProgress: { earned: 0, total: 44 },
+  },
+  {
+    id: 'cyberpunk-2077',
+    title: 'Cyberpunk 2077',
+    category: 'game',
+    genre: 'Open-World RPG',
+    publisher: 'CD PROJEKT RED',
+    releaseYear: '2020',
+    accentGlow: 'rgba(250, 204, 21, 0.38)',
+    description:
+      'Enter the dark future of Night City as V, a cyber-enhanced mercenary outlaw wrapped in a do-or-die fight for survival.',
+    sizeGB: 105.0,
+    installed: true,
+    playTimeMinutes: 0,
+    trophyProgress: { earned: 0, total: 58 },
+  },
+  {
+    id: 'elden-ring',
+    title: 'ELDEN RING',
+    category: 'game',
+    genre: 'Action RPG',
+    publisher: 'FromSoftware · Bandai Namco',
+    releaseYear: '2022',
+    accentGlow: 'rgba(234, 179, 8, 0.36)',
+    description:
+      'Rise, Tarnished, and be guided by grace to brandish the power of the Elden Ring and become an Elden Lord in the Lands Between.',
+    sizeGB: 60.0,
+    installed: true,
+    playTimeMinutes: 0,
+    trophyProgress: { earned: 0, total: 42 },
+  },
 ];
 
 export const MEDIA_TILES: LauncherTile[] = [

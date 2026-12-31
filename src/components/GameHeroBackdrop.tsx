@@ -28,22 +28,27 @@ export const GameHeroLogo: React.FC<{ tile: LauncherTile }> = ({ tile }) => {
 
     case 'elden-ring':
       return (
-        <div className="select-none leading-none">
-          <div className="text-4xl sm:text-[56px] font-serif font-semibold tracking-[0.18em] uppercase bg-gradient-to-b from-[#fef08a] via-[#eab308] to-[#a16207] bg-clip-text text-transparent drop-shadow-[0_6px_22px_rgba(0,0,0,0.95)]">
-            ELDEN RING
-          </div>
+        <div className="select-none">
+          <img
+            src="/assets/aistudio/Elden-Ring-Logo_a3efeca3.png"
+            alt="ELDEN RING"
+            referrerPolicy="no-referrer"
+            draggable={false}
+            className="w-[260px] sm:w-[400px] h-[66px] sm:h-[96px] object-cover object-center drop-shadow-[0_10px_28px_rgba(0,0,0,0.9)]"
+          />
         </div>
       );
 
     case 'cyberpunk-2077':
       return (
-        <div className="select-none leading-none -rotate-2">
-          <div className="text-4xl sm:text-[54px] font-display font-black italic tracking-tight text-[#facc15] drop-shadow-[3px_3px_0_#0284c7]">
-            CYBERPUNK
-          </div>
-          <div className="text-2xl sm:text-3xl font-display font-black tracking-[0.35em] text-cyan-300 mt-1 drop-shadow-[0_4px_14px_rgba(0,0,0,0.9)]">
-            2077
-          </div>
+        <div className="select-none">
+          <img
+            src="/assets/aistudio/cyberpunk-logo_f2ac5614.png"
+            alt="Cyberpunk 2077"
+            referrerPolicy="no-referrer"
+            draggable={false}
+            className="w-[240px] sm:w-[360px] h-[76px] sm:h-[112px] object-cover object-center drop-shadow-[0_10px_28px_rgba(0,0,0,0.85)]"
+          />
         </div>
       );
 
@@ -170,6 +175,31 @@ export const GameHeroLogo: React.FC<{ tile: LauncherTile }> = ({ tile }) => {
         </div>
       );
 
+    case 'astro-bot':
+      return (
+        <div className="select-none leading-none drop-shadow-[0_10px_28px_rgba(0,0,0,0.72)]">
+          <div className="text-[11px] sm:text-[12px] font-semibold tracking-[0.34em] uppercase text-sky-200/90 mb-1.5">
+            TEAM ASOBI
+          </div>
+          <div className="flex flex-col items-start">
+            <span className="text-[38px] sm:text-[54px] font-display font-black tracking-[0.04em] uppercase text-white leading-[0.88]">
+              ASTRO
+            </span>
+            <span className="text-[38px] sm:text-[54px] font-display font-black tracking-[0.08em] uppercase text-white leading-[0.94] flex items-center">
+              B
+              <span className="relative inline-flex items-center justify-center mx-[1px]">
+                O
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute w-[142%] h-[34%] rounded-full border-[3.5px] sm:border-[4.5px] border-white rotate-[22deg] shadow-[0_0_12px_rgba(56,189,248,0.65)]"
+                />
+              </span>
+              T
+            </span>
+          </div>
+        </div>
+      );
+
     case 'store':
       return (
         <div className="select-none leading-none">
@@ -272,50 +302,25 @@ const renderHeroScene = (tile: LauncherTile) => {
 
     case 'elden-ring':
       return (
-        <div className="absolute inset-0 bg-gradient-to-b from-[#2b2410] via-[#1c190d] to-[#080906]">
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                'radial-gradient(circle at 68% 36%, rgba(250, 204, 21, 0.42) 0%, rgba(161, 98, 7, 0.18) 38%, transparent 70%)',
-            }}
+        <div className="absolute inset-0 bg-[#080d0b]">
+          <img
+            src="/assets/aistudio/eldenbackground-optimized_3745dab7.webp"
+            alt="ELDEN RING backdrop"
+            referrerPolicy="no-referrer"
+            className="w-full h-full object-cover object-[58%_35%] sm:object-center"
           />
-          <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 w-full h-full opacity-75">
-            <path d="M1080,900 C1080,580 1050,350 1120,120 C1150,280 1160,550 1180,900 Z" fill="#facc15" opacity="0.28" />
-            <path d="M1120,380 C1240,260 1340,220 1440,160" stroke="#fde047" strokeWidth="14" fill="none" opacity="0.22" />
-            <path d="M1100,420 C980,310 880,250 780,190" stroke="#fde047" strokeWidth="10" fill="none" opacity="0.2" />
-            <polygon points="0,900 320,620 680,740 1050,580 1600,720 1600,900" fill="#0d0e0a" />
-          </svg>
         </div>
       );
 
     case 'cyberpunk-2077':
       return (
-        <div className="absolute inset-0 bg-gradient-to-br from-[#422006] via-[#1e1b4b] to-[#090d16]">
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                'radial-gradient(circle at 72% 35%, rgba(250, 204, 21, 0.34) 0%, rgba(6, 182, 212, 0.25) 40%, transparent 72%)',
-            }}
+        <div className="absolute inset-0 bg-[#d4bf00]">
+          <img
+            src="/assets/aistudio/cyberbackground-optimized_ab2d1d5a.webp"
+            alt="Cyberpunk 2077 backdrop"
+            referrerPolicy="no-referrer"
+            className="w-full h-full object-cover object-[52%_18%] sm:object-center"
           />
-          <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 w-full h-full opacity-80">
-            <g fill="#0b1020">
-              <rect x="740" y="210" width="110" height="690" />
-              <rect x="880" y="130" width="145" height="770" />
-              <rect x="1060" y="240" width="120" height="660" />
-              <rect x="1220" y="160" width="160" height="740" />
-              <rect x="1410" y="280" width="150" height="620" />
-            </g>
-            <g fill="#22d3ee" opacity="0.5">
-              <rect x="905" y="170" width="8" height="420" />
-              <rect x="1250" y="210" width="6" height="360" />
-            </g>
-            <g fill="#facc15" opacity="0.6">
-              <rect x="765" y="260" width="60" height="10" />
-              <rect x="1085" y="300" width="70" height="12" />
-            </g>
-          </svg>
         </div>
       );
 
@@ -387,6 +392,18 @@ const renderHeroScene = (tile: LauncherTile) => {
             alt="Forza Horizon 5 backdrop"
             referrerPolicy="no-referrer"
             className="w-full h-full object-cover object-[64%_42%] sm:object-center"
+          />
+        </div>
+      );
+
+    case 'astro-bot':
+      return (
+        <div className="absolute inset-0 bg-[#071a6c]">
+          <img
+            src="/assets/aistudio/astrabackground-optimized_cd66dfb7.webp"
+            alt="ASTRO BOT backdrop"
+            referrerPolicy="no-referrer"
+            className="w-full h-full object-cover object-[56%_28%] sm:object-center"
           />
         </div>
       );

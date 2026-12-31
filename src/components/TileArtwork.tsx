@@ -188,17 +188,13 @@ export const TileArtwork: React.FC<TileArtworkProps> = ({ id, isFocused }) => {
 
     case 'elden-ring':
       return (
-        <div className="w-full h-full bg-gradient-to-b from-[#1a1f16] via-[#12160f] to-[#0a0c08] flex flex-col items-center justify-center p-2 relative overflow-hidden">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,rgba(234,179,8,0.28),transparent_62%)]" />
-          <svg viewBox="0 0 64 64" className="w-10 h-10 relative z-10 stroke-[#eab308] fill-none" strokeWidth="1.8">
-            <circle cx="32" cy="26" r="10" />
-            <circle cx="25" cy="34" r="9" />
-            <circle cx="39" cy="34" r="9" />
-            <line x1="32" y1="12" x2="32" y2="48" />
-          </svg>
-          <span className="text-[7px] font-semibold tracking-[0.2em] text-[#fde047] uppercase mt-0.5 relative z-10">
-            Elden Ring
-          </span>
+        <div className="w-full h-full bg-[#0d1412] relative overflow-hidden">
+          <img
+            src="/assets/aistudio/eldenuplogo-optimized_3ee0454d.webp"
+            alt="ELDEN RING"
+            referrerPolicy="no-referrer"
+            className="w-full h-full object-cover scale-[1.03]"
+          />
         </div>
       );
 
@@ -232,14 +228,13 @@ export const TileArtwork: React.FC<TileArtworkProps> = ({ id, isFocused }) => {
 
     case 'cyberpunk-2077':
       return (
-        <div className="w-full h-full bg-gradient-to-br from-[#facc15] via-[#eab308] to-[#a16207] flex flex-col items-center justify-center p-1.5 relative overflow-hidden">
-          <div className="absolute -right-3 -bottom-3 w-12 h-12 bg-[#0284c7]/45 rotate-12" />
-          <div className="relative z-10 -rotate-6 text-center">
-            <div className="font-display font-black italic text-[11px] tracking-tight text-[#09090b] bg-cyan-300/70 px-1">
-              CYBERPUNK
-            </div>
-            <div className="font-display font-black text-sm text-[#09090b] tracking-widest mt-0.5">2077</div>
-          </div>
+        <div className="w-full h-full bg-[#facc15] relative overflow-hidden">
+          <img
+            src="/assets/aistudio/cyberuplogo_1ebb98eb.webp"
+            alt="Cyberpunk 2077"
+            referrerPolicy="no-referrer"
+            className="w-full h-full object-cover object-top scale-[1.03]"
+          />
         </div>
       );
 
@@ -358,6 +353,18 @@ export const TileArtwork: React.FC<TileArtworkProps> = ({ id, isFocused }) => {
             alt="EA SPORTS UFC 6 Ultimate Edition"
             referrerPolicy="no-referrer"
             className="w-full h-full object-cover object-top origin-top scale-[1.52]"
+          />
+        </div>
+      );
+
+    case 'astro-bot':
+      return (
+        <div className="w-full h-full bg-[#0a1d6e] relative overflow-hidden">
+          <img
+            src="/assets/aistudio/astralogo-optimized_d504be4f.webp"
+            alt="ASTRO BOT"
+            referrerPolicy="no-referrer"
+            className="w-full h-full object-cover scale-[1.03]"
           />
         </div>
       );
